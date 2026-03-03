@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MSSQLServer;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        globally_quoted_identifiers: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+external:
+  bin-lookup:
+    base-url: http://localhost:9999
+    endpoint: /v1/bin
+    api-key: test-api-key
+    timeout-ms: 500
+
+logging:
+  file:
+    name: build/test.log

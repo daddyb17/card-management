@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: cardmanagement
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=TESTDB;encrypt=true;trustServerCertificate=true
+    username: ${DB_USERNAME:cardapp_user}
+    password: ${DB_PASSWORD:ChangeMeCardApp123!}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        globally_quoted_identifiers: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  file:
+    name: logs/cardmanagement.log
+  level:
+    root: INFO
+    com.example.cardmanagement: INFO
+
+external:
+  bin-lookup:
+    base-url: https://api.api-ninjas.com
+    endpoint: /v1/bin
+    api-key: "3ab6Rz0Mmv8kWKMyLiiuuw==SvIUBgYo8OczWOUB"
+    timeout-ms: 3000

@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "Maybank-GTD-Cards-Assignment",
+    "_postman_id": "c15e4fdf-a23c-44c1-bce2-16f8d268ea31",
+    "description": "Card Management & Transaction Service APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "cardholderId", "value": "1" },
+    { "key": "cardId", "value": "1" },
+    { "key": "apiNinjasApiKey", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Cardholder",
+      "item": [
+        {
+          "name": "Create Cardholder",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/cardholders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Tan\",\n  \"icNo\": \"900101105555\",\n  \"email\": \"alex@example.com\",\n  \"phone\": \"+60112223344\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Cardholder",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/cardholders/{{cardholderId}}"
+          }
+        },
+        {
+          "name": "Update Cardholder",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/cardholders/{{cardholderId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Tan Updated\",\n  \"icNo\": \"900101105555\",\n  \"email\": \"alex.updated@example.com\",\n  \"phone\": \"+60119998877\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Cardholder",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/cardholders/{{cardholderId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cards",
+      "item": [
+        {
+          "name": "Issue Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/cards",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardholderId\": {{cardholderId}},\n  \"pan\": \"4571736000001111\",\n  \"cardType\": \"DEBIT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Card",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/cards/{{cardId}}"
+          }
+        },
+        {
+          "name": "Update Card",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/cards/{{cardId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardType\": \"CREDIT\",\n  \"status\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Card Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/cards/{{cardId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"BLOCKED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Cards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/cards?page=0&size=10"
+          }
+        },
+        {
+          "name": "Delete Card",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/cards/{{cardId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Record Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardId\": {{cardId}},\n  \"amount\": 125.50,\n  \"currency\": \"MYR\",\n  \"merchantName\": \"Maybank2u\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Transactions by Card",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/transactions?cardId={{cardId}}&page=0&size=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ThirdParty",
+      "item": [
+        {
+          "name": "Get Card BIN Info (Nested)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/cards/{{cardId}}/bin-info"
+          }
+        },
+        {
+          "name": "Direct API Ninjas BIN (Optional)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Api-Key", "value": "{{apiNinjasApiKey}}" }
+            ],
+            "url": "https://api.api-ninjas.com/v1/bin?bin=457173"
+          }
+        }
+      ]
+    }
+  ]
+}
